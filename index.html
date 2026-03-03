@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>うさぎ育成ゲーム</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+    background: linear-gradient(#ffeef5, #ffffff);
+    text-align: center;
+}
+
+.container {
+    padding: 20px;
+}
+
+h1 {
+    margin-top: 10px;
+}
+
+.rabbit-area {
+    margin: 20px auto;
+}
+
+svg {
+    width: 220px;
+    height: 220px;
+}
+
+.status {
+    margin: 15px 0;
+    font-size: 16px;
+}
+
+.bar {
+    width: 80%;
+    height: 15px;
+    background: #eee;
+    border-radius: 10px;
+    margin: 5px auto;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 50%;
+    background: #ff9acb;
+    transition: width 0.3s;
+}
+
+.buttons button {
+    margin: 8px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 20px;
+    background: #ffb6d9;
+    font-size: 16px;
+}
+
+.buttons button:active {
+    transform: scale(0.95);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>うさぎ育成ゲーム 🐰</h1>
+
+    <div class="rabbit-area">
+        <svg viewBox="0 0 200 200">
+
+            <!-- 耳 -->
+            <ellipse cx="70" cy="50" rx="25" ry="55" fill="white"/>
+            <ellipse cx="130" cy="50" rx="25" ry="55" fill="white"/>
+            <ellipse cx="70" cy="55" rx="13" ry="35" fill="#ffc0cb"/>
+            <ellipse cx="130" cy="55" rx="13" ry="35" fill="#ffc0cb"/>
+
+            <!-- 体（まるっと） -->
+            <circle cx="100" cy="120" r="75" fill="white" stroke="#ddd"/>
+
+            <!-- ほっぺ -->
+            <circle cx="65" cy="130" r="10" fill="#ffd6e7"/>
+            <circle cx="135" cy="130" r="10" fill="#ffd6e7"/>
+
+            <!-- 目（くりくり） -->
+            <circle cx="75" cy="110" r="10" fill="black"/>
+            <circle cx="125" cy="110" r="10" fill="black"/>
+            <circle cx="78" cy="107" r="3" fill="white"/>
+            <circle cx="128" cy="107" r="3" fill="white"/>
+
+            <!-- 口 -->
+            <path id="mouth" d="M80 145 Q100 145 120 145" stroke="black" stroke-width="3" fill="transparent" stroke-linecap="round"/>
+
+        </svg>
+    </div>
+
+    <div class="status">
+        おなか
+        <div class="bar"><div id="hungerBar" class="fill"></div></div>
+        しあわせ
+        <div class="bar"><div id="happyBar" class="fill"></div></div>
+    </div>
+
+    <div class="buttons">
+        <button onclick="feed()">ごはん 🍓</button>
+        <button onclick="pet()">なでる ✋</button>
+    </div>
+
+    <p id="message">お世話してあげてね！</p>
+</div>
+
+<script>
+let hunger = 50;
+let happiness = 50;
+
+const hungerBar = document.getElementById("hungerBar");
+const happyBar = document.getElementById("happyBar");
+const mouth = document.getElementById("mouth");
+const message = document.getElementById("message");
+
+function updateStatus() {
+    hungerBar.style.width = hunger + "%";
+    happyBar.style.width = happiness + "%";
+
+    if (happiness > 70) {
+        mouth.setAttribute("d", "M80 145 Q100 170 120 145");
+    } else {
+        mouth.setAttribute("d", "M80 145 Q100 145 120 145");
+    }
+}
+
+function feed() {
+    hunger = Math.min(100, hunger + 15);
+    happiness = Math.min(100, happiness + 5);
+    message.textContent = "もぐもぐ〜しあわせ🐰";
+    updateStatus();
+}
+
+function pet() {
+    happiness = Math.min(100, happiness + 15);
+    hunger = Math.max(0, hunger - 5);
+    message.textContent = "なでなでだいすき〜💕";
+    updateStatus();
+}
+
+setInterval(() => {
+    hunger = Math.max(0, hunger - 2);
+    happiness = Math.max(0, happiness - 1);
+    updateStatus();
+}, 3000);
+
+updateStatus();
+</script>
+
+</body>
+</html>
